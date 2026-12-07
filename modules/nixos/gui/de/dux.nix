@@ -71,6 +71,7 @@ in
           cups-pk-helper
           adw-gtk3
           papirus-icon-theme
+          snapshot
         ];
 
         programs = {
