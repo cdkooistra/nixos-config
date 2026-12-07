@@ -26,6 +26,27 @@ window-rule {
     open-floating true
 }
 
+
+// @id=wr_1796121750481807741 @name=ghidra-Ghidra
+window-rule {
+    match app-id="^ghidra-Ghidra$"
+    open-floating true
+}
+
+// project window ("Ghidra: <project>") is tiled in a narrow column
+window-rule {
+    match app-id="^ghidra-Ghidra$" title="^Ghidra:"
+    open-floating false
+    default-column-width { fixed 1000; }
+}
+
+// only the CodeBrowser is tiled (and maximized)
+window-rule {
+    match app-id="^ghidra-Ghidra$" title="^CodeBrowser"
+    open-floating false
+    open-maximized true
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
