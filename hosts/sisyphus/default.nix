@@ -92,7 +92,10 @@ mkHost {
             enable = true;
             extraPkgs = with pkgs; [ icu ];
           };
-          flatpak.enable = true;
+          flatpak = {
+            enable = true;
+            updateSchedule = "daily";
+          };
         };
         xdg.enable = true;
       };

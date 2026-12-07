@@ -1,3 +1,4 @@
+{ osConfig, ... }:
 {
   imports = [
     ./discord.nix
@@ -13,4 +14,16 @@
     ./tailscale.nix
     ./zen.nix
   ];
+
+  services.flatpak = {
+    # keep flatpaks updated, this code has to live where the apps are (in hm)
+    update = {
+      onActivation = false;
+      auto = {
+        enable = true;
+        onCalendar = osConfig.system.appformats.flatpak.updateSchedule;
+      };
+    };
+    uninstallUnused = true;
+  };
 }

@@ -53,7 +53,11 @@ mkHost {
         dev.enable = true;
         appformats = {
           appimage.enable = true;
-          flatpak.enable = true;
+
+          flatpak = {
+            enable = true;
+            updateSchedule = "daily";
+          };
         };
         xdg.enable = true;
       };

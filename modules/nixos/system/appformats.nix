@@ -18,7 +18,14 @@ in
         description = "packages to make available to AppImages at runtime.";
       };
     };
-    flatpak.enable = lib.mkEnableOption "Flatpak";
+    flatpak = {
+      enable = lib.mkEnableOption "Flatpak";
+      updateSchedule = lib.mkOption {
+        type = lib.types.str;
+        default = "weekly";
+        description = "what update schedule to use for flatpak apps.";
+      };
+    };
   };
 
   config = lib.mkMerge [
