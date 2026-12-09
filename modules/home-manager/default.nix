@@ -1,5 +1,6 @@
 {
   pkgs,
+  config,
   ...
 }:
 
@@ -30,5 +31,11 @@
     # this allows for rebuilding only hm config
     # instead of entire system config
     home-manager.enable = true;
+  };
+
+  # available as a function argument in every Home Manager module
+  _module.args.mkLink = path: {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.nixos-config/public/modules/home-manager/${path}";
+    force = true;
   };
 }
