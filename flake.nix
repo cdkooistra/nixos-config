@@ -18,10 +18,6 @@
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    herdr = {
-      url = "github:ogulcancelik/herdr";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     pi = {
       url = "github:earendil-works/pi";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -91,12 +87,13 @@
           modules = [
             ./hosts/${name}/hardware-configuration.nix
             ./hosts/${name}/disk.nix
-            modules.system
-            modules.graphics
+            modules.dev
             modules.gaming
             modules.gui
-            modules.software
+            modules.graphics
             modules.services
+            modules.software
+            modules.system
             agenix.nixosModules.default
             disko.nixosModules.disko
             nix-flatpak.nixosModules.nix-flatpak

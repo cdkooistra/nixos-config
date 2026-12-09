@@ -7,7 +7,9 @@
 }:
 
 {
-  config = lib.mkIf osConfig.system.dev.enable {
+  imports = [ ./zed.nix ];
+
+  config = lib.mkIf osConfig.dev.enable {
     programs = {
       direnv = {
         enable = true;
@@ -22,8 +24,6 @@
     home = {
       packages = with pkgs; [
         unstable.devenv
-        uv
-        inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
         claude-code
       ];

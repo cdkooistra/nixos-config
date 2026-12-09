@@ -33,6 +33,8 @@ mkHost {
 
       gui.de.dux.enable = true;
 
+      dev.enable = true;
+
       software = {
         docker.enable = true;
         espanso.enable = true;
@@ -86,7 +88,6 @@ mkHost {
       };
 
       system = {
-        dev.enable = true;
         appformats = {
           appimage = {
             enable = true;

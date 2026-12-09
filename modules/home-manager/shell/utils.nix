@@ -7,8 +7,8 @@
 let
   mkScript = name: text: pkgs.writeShellScriptBin name text;
 
-  rebuildScript = ../../utils/rebuild.py;
-  updateScript = ../../utils/update.py;
+  rebuildScript = ../../../utils/rebuild.py;
+  updateScript = ../../../utils/update.py;
 
   scripts = [
     (mkScript "nixrebuild" ''

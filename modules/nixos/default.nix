@@ -1,8 +1,9 @@
 {
+  dev = import ./dev;
   gaming = import ./gaming;
   graphics = import ./graphics;
   gui = import ./gui;
-  software = import ./software;
   services = import ./services;
+  software = import ./software;
   system = import ./system;
 }
