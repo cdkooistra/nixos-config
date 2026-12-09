@@ -1,0 +1,97 @@
+[
+  {
+    "bindings": {
+      "ctrl-~": "workspace::ToggleZoom",
+    },
+    "unbind": {
+      "ctrl-q": "zed::Quit",
+    },
+  },
+  {
+    "context": "!AcpThread > Editor && mode == full",
+    "unbind": {
+      "ctrl-enter": "assistant::InlineAssist",
+    },
+  },
+  {
+    "context": "!Terminal",
+    "unbind": {
+      "ctrl-shift-c": "collab_panel::ToggleFocus",
+    },
+  },
+  {
+    "context": "AcpThread",
+    "unbind": {
+      "ctrl-alt-/": "agent::ToggleModelSelector",
+    },
+  },
+  {
+    "context": "AcpThread > Editor",
+    "unbind": {
+      "ctrl-enter": "agent::ChatWithFollow",
+    },
+  },
+  {
+    "context": "AcpThread > Editor && use_modifier_to_send",
+    "unbind": {
+      "ctrl-enter": "agent::Chat",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-\\": [
+        "workspace::MoveItemToPaneInDirection",
+        {
+          "direction": "right",
+        },
+      ],
+      "alt-\\": [
+        "workspace::MoveItemToPaneInDirection",
+        {
+          "direction": "left",
+        },
+      ],
+      "ctrl-shift-up": "editor::AddSelectionAbove",
+      "ctrl-shift-down": "editor::AddSelectionBelow",
+    },
+    "unbind": {
+      "alt-shift-up": "editor::AddSelectionAbove",
+      "alt-shift-down": "editor::AddSelectionBelow",
+    },
+  },
+  {
+    "context": "Editor && !edit_prediction",
+    "bindings": {
+      "ctrl-alt-\\": "editor::ShowEditPrediction",
+    },
+    "unbind": {
+      "alt-\\": "editor::ShowEditPrediction",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {},
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "shift-enter": ["terminal::SendText", "\u001b\r"],
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-alt-`": "workspace::NewTerminal",
+      "ctrl-shift-g": "git_panel::Toggle",
+      "ctrl-shift-b": "workspace::ToggleRightDock",
+      "ctrl-alt-/": "multi_workspace::ToggleWorkspaceSidebar",
+    },
+    "unbind": {
+      "ctrl-~": "workspace::NewTerminal",
+      "ctrl-shift-b": "outline_panel::ToggleFocus",
+      "ctrl-alt-b": "workspace::ToggleRightDock",
+      "ctrl-alt-j": "multi_workspace::ToggleWorkspaceSidebar",
+    },
+  },
+]

@@ -7,7 +7,7 @@
 }:
 
 {
-  imports = [ ./zed.nix ];
+  imports = [ ./zed ];
 
   config = lib.mkIf osConfig.dev.enable {
     programs = {
