@@ -1,0 +1,15 @@
+matches:
+  - trigger: ":today"
+    replace: "{{mytime}}"
+    vars:
+      - name: mytime
+        type: date
+        params:
+          format: "%Y%m%d"
+
+  # mailing related
+  - trigger: ":kr"
+    replace: "Kind Regards,"
+
+  - trigger: ":mvg"
+    replace: "Met vriendelijke groet,"

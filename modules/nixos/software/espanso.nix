@@ -7,11 +7,7 @@
 
 {
   options.software.espanso = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "enable Espanso";
-    };
+    enable = lib.mkEnableOption "Espanso";
   };
 
   config = lib.mkIf config.software.espanso.enable {

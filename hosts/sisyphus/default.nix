@@ -152,7 +152,6 @@ mkHost {
   user = {
     apps = {
       discord.enable = true;
-      espanso.enable = false;
       obsidian.enable = true;
       onlyoffice.enable = true;
       pinta.enable = true;

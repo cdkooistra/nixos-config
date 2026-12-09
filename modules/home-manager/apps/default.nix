@@ -1,8 +1,8 @@
 { osConfig, ... }:
 {
   imports = [
+    ./espanso
     ./discord.nix
-    ./espanso.nix
     ./obsidian.nix
     ./onlyoffice.nix
     ./pinta.nix
