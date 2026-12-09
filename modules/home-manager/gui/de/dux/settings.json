@@ -528,7 +528,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "style": "ring",
+        "style": "minimal",
         "profileVisibility": "always",
         "passwordVisibility": "always"
       }
@@ -664,7 +664,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "style": "ring",
+        "style": "minimal",
         "profileVisibility": "always",
         "passwordVisibility": "always"
       }
@@ -721,5 +721,6 @@
         "syncPositionAcrossScreens": true
       }
     }
-  ]
+  ],
+  "lockPamExternallyManaged": true
 }
