@@ -46,7 +46,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    xdg.portal.enable = true;
+    # portal is only necessary on desktops
+    xdg.portal.enable = config.services.graphical-desktop.enable;
     xdg.mime = {
       enable = true;
       defaultApplications = cfg.defaultApplications;
