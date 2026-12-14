@@ -122,7 +122,7 @@ mkHost {
           dir = "/srv/solidtime";
           port = 8000;
           secretFile = "${secrets}/solidtime.age";
-          version = "v0.24.0";
+          version = "0.24.0";
 
           tailscale = {
             enable = true;
@@ -203,7 +203,7 @@ mkHost {
           dir = "/srv/opengym";
           port = 8110;
           secretFile = "${secrets}/opengym.age";
-          version = "v1.4.7";
+          version = "1.4.7";
 
           tailscale = {
             enable = true;
