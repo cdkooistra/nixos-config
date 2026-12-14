@@ -9,9 +9,15 @@ let
   cfg = config.graphics.wayland;
 in
 {
-  options.graphics.wayland = {
-    enable = lib.mkEnableOption "Wayland Compositor";
-    xwayland.enable = lib.mkEnableOption "XWayland compatibilty layer";
+  options.graphics.wayland = lib.mkOption {
+    description = "Wayland base packages and session variables, with optional XWayland.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Wayland Compositor";
+        xwayland.enable = lib.mkEnableOption "XWayland compatibilty layer";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

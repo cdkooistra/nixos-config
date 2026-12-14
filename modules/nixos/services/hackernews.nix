@@ -15,25 +15,31 @@ let
   } (builtins.readFile ../../../utils/homepage-hackernews-fetch.py);
 in
 {
-  options.services."${service}" = {
-    enable = lib.mkEnableOption "Hacker News feed aggregator for Homepage";
+  options.services."${service}" = lib.mkOption {
+    description = "Hacker News feed aggregator, served on loopback for Homepage.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Hacker News feed aggregator for Homepage";
 
-    port = lib.mkOption {
-      type = lib.types.int;
-      default = 8105;
-      description = "loopback port to serve the aggregated Hacker News feed on";
-    };
+        port = lib.mkOption {
+          type = lib.types.int;
+          default = 8105;
+          description = "loopback port to serve the aggregated Hacker News feed on";
+        };
 
-    limit = lib.mkOption {
-      type = lib.types.int;
-      default = 15;
-      description = "number of Hacker News top stories to fetch";
-    };
+        limit = lib.mkOption {
+          type = lib.types.int;
+          default = 15;
+          description = "number of Hacker News top stories to fetch";
+        };
 
-    interval = lib.mkOption {
-      type = lib.types.str;
-      default = "5m";
-      description = "how often to refresh the feed (systemd OnUnitActiveSec value)";
+        interval = lib.mkOption {
+          type = lib.types.str;
+          default = "5m";
+          description = "how often to refresh the feed (systemd OnUnitActiveSec value)";
+        };
+      };
     };
   };
 

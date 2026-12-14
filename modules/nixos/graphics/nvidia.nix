@@ -9,8 +9,14 @@ let
   cfg = config.graphics.nvidia;
 in
 {
-  options.graphics.nvidia = {
-    enable = lib.mkEnableOption "enable NVIDIA drivers";
+  options.graphics.nvidia = lib.mkOption {
+    description = "Proprietary NVIDIA drivers with DRM modesetting for Wayland.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "enable NVIDIA drivers";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

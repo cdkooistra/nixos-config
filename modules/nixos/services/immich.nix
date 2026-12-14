@@ -12,25 +12,31 @@ let
   # mkContainerName = suffix: "${service}-${suffix}";
 in
 {
-  options.services."${service}-service" = {
-    enable = lib.mkEnableOption "Immich";
+  options.services."${service}-service" = lib.mkOption {
+    description = "Immich photo server behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Immich";
 
-    dir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory for tailscale sidecar state";
+        dir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory for tailscale sidecar state";
+        };
+
+        dataDir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory for media";
+        };
+
+        secretFile = lib.mkOption {
+          type = lib.types.path;
+          description = "path to age-encrypted secrets";
+        };
+
+        tailscale = tailscale.option;
+      };
     };
-
-    dataDir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory for media";
-    };
-
-    secretFile = lib.mkOption {
-      type = lib.types.path;
-      description = "path to age-encrypted secrets";
-    };
-
-    tailscale = tailscale.options;
   };
 
   config = lib.mkIf cfg.enable {

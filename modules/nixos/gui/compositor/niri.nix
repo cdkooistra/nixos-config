@@ -10,8 +10,14 @@ let
   wayland = config.graphics.wayland;
 in
 {
-  options.gui.compositor.niri = {
-    enable = lib.mkEnableOption "niri compositor";
+  options.gui.compositor.niri = lib.mkOption {
+    description = "niri scrollable-tiling Wayland compositor.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "niri compositor";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

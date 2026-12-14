@@ -5,7 +5,7 @@
   ...
 }:
 
-{
+let
   options = {
     enable = lib.mkEnableOption "Tailscale Sidecar";
 
@@ -22,6 +22,7 @@
 
     serve = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
+      description = "Tailscale Serve handlers, URL path -> local backend URL";
       default = { };
       example = {
         "/" = "http://127.0.0.1:3000";
@@ -46,6 +47,15 @@
 
     # TODO: tags
   };
+in
+{
+  # ready-made option for a service's `tailscale` attribute
+  option = lib.mkOption {
+    description = "Tailscale sidecar container that puts this service on the tailnet.";
+    default = { };
+    type = lib.types.submodule { inherit options; };
+  };
+
   mkDirectories =
     { directory }:
     [

@@ -5,10 +5,16 @@
 }:
 
 {
-  options.system.audio.extraConfig = lib.mkOption {
-    type = lib.types.attrsOf (lib.types.attrsOf (lib.types.attrsOf lib.types.anything));
+  options.system.audio = lib.mkOption {
+    description = "PipeWire audio (always on), with extra PipeWire config per host.";
     default = { };
-    description = "Extra PipeWire config";
+    type = lib.types.submodule {
+      options.extraConfig = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.attrsOf (lib.types.attrsOf lib.types.anything));
+        default = { };
+        description = "Extra PipeWire config";
+      };
+    };
   };
 
   config = {

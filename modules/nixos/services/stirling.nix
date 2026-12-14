@@ -10,20 +10,26 @@ let
   cfg = config.services.${service};
 in
 {
-  options.services.${service} = {
-    enable = lib.mkEnableOption "Stirling PDF";
+  options.services.${service} = lib.mkOption {
+    description = "Stirling PDF behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Stirling PDF";
 
-    dir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory for tailscale sidecar state";
+        dir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory for tailscale sidecar state";
+        };
+
+        secretFile = lib.mkOption {
+          type = lib.types.path;
+          description = "path to age-encrypted secrets";
+        };
+
+        tailscale = tailscale.option;
+      };
     };
-
-    secretFile = lib.mkOption {
-      type = lib.types.path;
-      description = "path to age-encrypted secrets";
-    };
-
-    tailscale = tailscale.options;
   };
 
   config = lib.mkIf cfg.enable {

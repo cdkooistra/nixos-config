@@ -4,7 +4,6 @@
 // @id=wr_1795281715740507437 @name=me.proton.Mail
 window-rule {
     match app-id="^me.proton.Mail$"
-    open-floating false
     open-maximized true
 }
 
@@ -26,21 +25,20 @@ window-rule {
     open-floating true
 }
 
-
 // @id=wr_1796121750481807741 @name=ghidra-Ghidra
 window-rule {
     match app-id="^ghidra-Ghidra$"
     open-floating true
 }
 
-// project window ("Ghidra: <project>") is tiled in a narrow column
+// @id=dms_rule_5 @name=
 window-rule {
     match app-id="^ghidra-Ghidra$" title="^Ghidra:"
     open-floating false
     default-column-width { fixed 1000; }
 }
 
-// only the CodeBrowser is tiled (and maximized)
+// @id=dms_rule_6 @name=
 window-rule {
     match app-id="^ghidra-Ghidra$" title="^CodeBrowser"
     open-floating false

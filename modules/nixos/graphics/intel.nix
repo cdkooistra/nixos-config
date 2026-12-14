@@ -9,8 +9,14 @@ let
   cfg = config.graphics.intel;
 in
 {
-  options.graphics.intel = {
-    enable = lib.mkEnableOption "enable Intel drivers";
+  options.graphics.intel = lib.mkOption {
+    description = "Intel GPU drivers with VA-API and oneVPL video acceleration.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "enable Intel drivers";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

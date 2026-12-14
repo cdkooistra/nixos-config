@@ -16,12 +16,18 @@ in
   # flake inputs
   imports = lib.optional isUnstable inputs.dux-plugin-registry.nixosModules.default;
 
-  options.gui.de.dux = {
-    enable = lib.mkEnableOption "dux Desktop Environment";
-    compositor = lib.mkOption {
-      type = lib.types.enum [ "niri" ]; # could also be hyprland/sway
-      default = "niri";
-      description = "compositor dux runs on";
+  options.gui.de.dux = lib.mkOption {
+    description = "dux desktop: shell, search and file manager on top of a compositor (unstable channel only).";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "dux Desktop Environment";
+        compositor = lib.mkOption {
+          type = lib.types.enum [ "niri" ]; # could also be hyprland/sway
+          default = "niri";
+          description = "compositor dux runs on";
+        };
+      };
     };
   };
 

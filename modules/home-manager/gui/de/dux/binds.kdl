@@ -79,8 +79,6 @@ binds {
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
     Alt+F repeat=false { maximize-column; }
     Alt+F4 repeat=false { close-window; }
-    Alt+Left { set-column-width "-10%"; }
-    Alt+Right { set-column-width "+10%"; }
     Mod+BracketLeft { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+Ctrl+C { center-visible-columns; }

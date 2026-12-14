@@ -10,11 +10,17 @@ let
   utils = config.gaming.utils;
 in
 {
-  options.gaming.launchers = {
-    steam.enable = lib.mkEnableOption "Steam";
-    prism.enable = lib.mkEnableOption "Prism launcher (Minecraft)";
-    bottles.enable = lib.mkEnableOption "Bottles (Wine/Proton launcher)";
-    lutris.enable = lib.mkEnableOption "Lutris launcher";
+  options.gaming.launchers = lib.mkOption {
+    description = "Game launchers: Steam, Prism, Bottles and Lutris.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        steam.enable = lib.mkEnableOption "Steam";
+        prism.enable = lib.mkEnableOption "Prism launcher (Minecraft)";
+        bottles.enable = lib.mkEnableOption "Bottles (Wine/Proton launcher)";
+        lutris.enable = lib.mkEnableOption "Lutris launcher";
+      };
+    };
   };
 
   config = lib.mkMerge [
@@ -22,6 +28,9 @@ in
       programs.steam = {
         enable = true;
         gamescopeSession.enable = utils.gamescope.enable;
+        extraCompatPackages = with pkgs; [
+          unstable.proton-ge-bin
+        ];
 
         # this adds these pkgs to the Steam FHS environment
         package = pkgs.steam.override {

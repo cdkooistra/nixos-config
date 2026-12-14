@@ -9,11 +9,17 @@ let
   cfg = config.gaming.utils;
 in
 {
-  options.gaming.utils = {
-    gamescope.enable = lib.mkEnableOption "enable gamescope";
-    gamemode.enable = lib.mkEnableOption "enable gamemode";
-    mangohud.enable = lib.mkEnableOption "enable MangoHUD";
-    protonup.enable = lib.mkEnableOption "enable Protonup QT";
+  options.gaming.utils = lib.mkOption {
+    description = "Gaming utilities: gamescope, gamemode, MangoHUD and ProtonUp-Qt.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        gamescope.enable = lib.mkEnableOption "enable gamescope";
+        gamemode.enable = lib.mkEnableOption "enable gamemode";
+        mangohud.enable = lib.mkEnableOption "enable MangoHUD";
+        protonup.enable = lib.mkEnableOption "enable Protonup QT";
+      };
+    };
   };
 
   config = lib.mkMerge [

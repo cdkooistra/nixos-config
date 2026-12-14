@@ -19,128 +19,144 @@ let
   );
 in
 {
-  options.software.restic = {
-    enable = lib.mkEnableOption "restic backups";
+  options.software.restic = lib.mkOption {
+    description = "restic backups: named repositories and the backup jobs that ship to them.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "restic backups";
 
-    repositories = lib.mkOption {
-      default = { };
-      description = "restic repositories, referenced by name from `backups`";
-      type = lib.types.attrsOf (
-        lib.types.submodule {
-          options = {
-            url = lib.mkOption {
-              type = lib.types.str;
-              description = "restic repository URL, e.g. sftp:user@host:/path or b2:bucket:/path";
-            };
+        repositories = lib.mkOption {
+          default = { };
+          description = "restic repositories, referenced by name from `backups`";
+          type = lib.types.attrsOf (
+            lib.types.submodule {
+              options = {
+                url = lib.mkOption {
+                  type = lib.types.str;
+                  description = "restic repository URL, e.g. sftp:user@host:/path or b2:bucket:/path";
+                };
 
-            passwordFile = lib.mkOption {
-              type = lib.types.path;
-              description = "path to an age-encrypted file containing the repository password";
-            };
+                passwordFile = lib.mkOption {
+                  type = lib.types.path;
+                  description = "path to an age-encrypted file containing the repository password";
+                };
 
-            environmentFile = lib.mkOption {
-              type = lib.types.nullOr lib.types.path;
-              default = null;
-              description = "path to an age-encrypted env file with backend credentials, if the backend needs one";
-            };
+                environmentFile = lib.mkOption {
+                  type = lib.types.nullOr lib.types.path;
+                  default = null;
+                  description = "path to an age-encrypted env file with backend credentials, if the backend needs one";
+                };
 
-            extraOptions = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              default = [ ];
-              description = "extra restic `--option`/`-o` flags, e.g. to override the sftp connection command since backup jobs run as root";
-              example = [
-                "sftp.command='ssh connor@sisyphus -i /home/connor/.ssh/id_ed25519 -s sftp'"
-              ];
-            };
-          };
-        }
-      );
-    };
-
-    backups = lib.mkOption {
-      default = { };
-      description = "restic backup jobs for arbitrary services";
-      type = lib.types.attrsOf (
-        lib.types.submodule {
-          options = {
-            repositories = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              description = "names of the repositories (from `software.restic.repositories`) to back this job up to";
-            };
-
-            paths = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              description = "paths to include in the backup";
-            };
-
-            exclude = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              default = [ ];
-            };
-
-            backupPrepareCommand = lib.mkOption {
-              type = lib.types.nullOr lib.types.lines;
-              default = null;
-              description = "shell command to run before the backup, e.g. dumping a database to a file under one of `paths`";
-            };
-
-            backupCleanupCommand = lib.mkOption {
-              type = lib.types.nullOr lib.types.lines;
-              default = null;
-              description = "shell command to run after the backup, e.g. removing a temporary dump file";
-            };
-
-            tags = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              default = [ ];
-            };
-
-            schedule = lib.mkOption {
-              type = lib.types.str;
-              default = "daily";
-              description = "systemd OnCalendar schedule";
-            };
-
-            limitUploadKb = lib.mkOption {
-              type = lib.types.nullOr lib.types.int;
-              default = null;
-              description = "cap upload bandwidth to this many KiB/s (restic `--limit-upload`)";
-            };
-
-            limitDownloadKb = lib.mkOption {
-              type = lib.types.nullOr lib.types.int;
-              default = null;
-              description = "cap download bandwidth to this many KiB/s (restic `--limit-download`)";
-            };
-
-            keep = {
-              daily = lib.mkOption {
-                type = lib.types.int;
-                default = 3;
+                extraOptions = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  default = [ ];
+                  description = "extra restic `--option`/`-o` flags, e.g. to override the sftp connection command since backup jobs run as root";
+                  example = [
+                    "sftp.command='ssh connor@sisyphus -i /home/connor/.ssh/id_ed25519 -s sftp'"
+                  ];
+                };
               };
-              weekly = lib.mkOption {
-                type = lib.types.int;
-                default = 2;
-              };
-            };
+            }
+          );
+        };
 
-            # TODO: notifications
-            #
-            # notify = {
-            #   onSuccess = lib.mkOption {
-            #     type = lib.types.nullOr lib.types.lines;
-            #     default = null;
-            #     description = "shell command to run after a successful backup";
-            #   };
-            #   onFailure = lib.mkOption {
-            #     type = lib.types.nullOr lib.types.lines;
-            #     default = null;
-            #     description = "shell command to run when the backup fails";
-            #   };
-            # };
-          };
-        }
-      );
+        backups = lib.mkOption {
+          default = { };
+          description = "restic backup jobs for arbitrary services";
+          type = lib.types.attrsOf (
+            lib.types.submodule {
+              options = {
+                repositories = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  description = "names of the repositories (from `software.restic.repositories`) to back this job up to";
+                };
+
+                paths = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  description = "paths to include in the backup";
+                };
+
+                exclude = lib.mkOption {
+                  description = "paths or patterns to exclude from the backup";
+                  type = lib.types.listOf lib.types.str;
+                  default = [ ];
+                };
+
+                backupPrepareCommand = lib.mkOption {
+                  type = lib.types.nullOr lib.types.lines;
+                  default = null;
+                  description = "shell command to run before the backup, e.g. dumping a database to a file under one of `paths`";
+                };
+
+                backupCleanupCommand = lib.mkOption {
+                  type = lib.types.nullOr lib.types.lines;
+                  default = null;
+                  description = "shell command to run after the backup, e.g. removing a temporary dump file";
+                };
+
+                tags = lib.mkOption {
+                  description = "tags to add to every snapshot of this job";
+                  type = lib.types.listOf lib.types.str;
+                  default = [ ];
+                };
+
+                schedule = lib.mkOption {
+                  type = lib.types.str;
+                  default = "daily";
+                  description = "systemd OnCalendar schedule";
+                };
+
+                limitUploadKb = lib.mkOption {
+                  type = lib.types.nullOr lib.types.int;
+                  default = null;
+                  description = "cap upload bandwidth to this many KiB/s (restic `--limit-upload`)";
+                };
+
+                limitDownloadKb = lib.mkOption {
+                  type = lib.types.nullOr lib.types.int;
+                  default = null;
+                  description = "cap download bandwidth to this many KiB/s (restic `--limit-download`)";
+                };
+
+                keep = lib.mkOption {
+                  description = "How many snapshots to keep when pruning.";
+                  default = { };
+                  type = lib.types.submodule {
+                    options = {
+                      daily = lib.mkOption {
+                        description = "number of daily snapshots to keep";
+                        type = lib.types.int;
+                        default = 3;
+                      };
+                      weekly = lib.mkOption {
+                        description = "number of weekly snapshots to keep";
+                        type = lib.types.int;
+                        default = 2;
+                      };
+                    };
+                  };
+                };
+
+                # TODO: notifications
+                #
+                # notify = {
+                #   onSuccess = lib.mkOption {
+                #     type = lib.types.nullOr lib.types.lines;
+                #     default = null;
+                #     description = "shell command to run after a successful backup";
+                #   };
+                #   onFailure = lib.mkOption {
+                #     type = lib.types.nullOr lib.types.lines;
+                #     default = null;
+                #     description = "shell command to run when the backup fails";
+                #   };
+                # };
+              };
+            }
+          );
+        };
+      };
     };
   };
 

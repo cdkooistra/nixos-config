@@ -12,31 +12,37 @@ let
   cfg = config.services.${service};
 in
 {
-  options.services.${service} = {
-    enable = lib.mkEnableOption "Solidtime";
+  options.services.${service} = lib.mkOption {
+    description = "Solidtime time tracker containers, optionally behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Solidtime";
 
-    version = lib.mkOption {
-      type = lib.types.str;
-      description = "version to use for container";
-      default = "latest";
+        version = lib.mkOption {
+          type = lib.types.str;
+          description = "version to use for container";
+          default = "latest";
+        };
+
+        dir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory to store Solidtime persistent data";
+        };
+
+        port = lib.mkOption {
+          type = lib.types.int;
+          description = "port";
+        };
+
+        secretFile = lib.mkOption {
+          type = lib.types.path;
+          description = "path to age-encrypted secrets";
+        };
+
+        tailscale = tailscale.option;
+      };
     };
-
-    dir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory to store Solidtime persistent data";
-    };
-
-    port = lib.mkOption {
-      type = lib.types.int;
-      description = "port";
-    };
-
-    secretFile = lib.mkOption {
-      type = lib.types.path;
-      description = "path to age-encrypted secrets";
-    };
-
-    tailscale = tailscale.options;
   };
 
   config = lib.mkIf cfg.enable {

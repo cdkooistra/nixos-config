@@ -8,8 +8,14 @@ let
   cfg = config.apps.rustconn;
 in
 {
-  options.apps.rustconn = {
-    enable = lib.mkEnableOption "rustconn";
+  options.apps.rustconn = lib.mkOption {
+    description = "RustConn connection manager (Flatpak).";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "rustconn";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

@@ -8,8 +8,14 @@ let
   cfg = config.apps.onlyoffice;
 in
 {
-  options.apps.onlyoffice = {
-    enable = lib.mkEnableOption "Onlyoffice";
+  options.apps.onlyoffice = lib.mkOption {
+    description = "ONLYOFFICE desktop editors (Flatpak).";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Onlyoffice";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

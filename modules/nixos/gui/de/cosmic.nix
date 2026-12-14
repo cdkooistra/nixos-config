@@ -9,8 +9,14 @@ let
   wayland = config.graphics.wayland;
 in
 {
-  options.gui.de.cosmic = {
-    enable = lib.mkEnableOption "COSMIC Desktop Environment";
+  options.gui.de.cosmic = lib.mkOption {
+    description = "COSMIC desktop environment with its greeter.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "COSMIC Desktop Environment";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

@@ -8,8 +8,14 @@ let
   cfg = config.gaming.controllers;
 in
 {
-  options.gaming.controllers = {
-    xone.enable = lib.mkEnableOption "Xbox One controller";
+  options.gaming.controllers = lib.mkOption {
+    description = "Game controller drivers.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        xone.enable = lib.mkEnableOption "Xbox One controller";
+      };
+    };
   };
 
   config = lib.mkMerge [

@@ -10,47 +10,53 @@ let
   cfg = config.services.${service};
 in
 {
-  options.services.${service} = {
-    enable = lib.mkEnableOption "Browser containers";
+  options.services.${service} = lib.mkOption {
+    description = "Browser containers, one per instance, each optionally behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Browser containers";
 
-    instances = lib.mkOption {
-      type = lib.types.attrsOf (
-        lib.types.submodule {
-          options = {
-            dir = lib.mkOption {
-              type = lib.types.str;
-              description = "Directory to store browser persistent data";
-            };
+        instances = lib.mkOption {
+          type = lib.types.attrsOf (
+            lib.types.submodule {
+              options = {
+                dir = lib.mkOption {
+                  type = lib.types.str;
+                  description = "Directory to store browser persistent data";
+                };
 
-            secretFile = lib.mkOption {
-              type = lib.types.path;
-              description = "Path to age-encrypted secrets";
-            };
+                secretFile = lib.mkOption {
+                  type = lib.types.path;
+                  description = "Path to age-encrypted secrets";
+                };
 
-            port = lib.mkOption {
-              type = lib.types.port;
-              default = 5800;
-              description = "Port to access the container's web UI (jlesage uses 5800 internally)";
-            };
+                port = lib.mkOption {
+                  type = lib.types.port;
+                  default = 5800;
+                  description = "Port to access the container's web UI (jlesage uses 5800 internally)";
+                };
 
-            vncPort = lib.mkOption {
-              type = lib.types.nullOr lib.types.port;
-              default = null;
-              description = "Optional port to expose the VNC interface (container port 5900). Set to null to disable.";
-            };
+                vncPort = lib.mkOption {
+                  type = lib.types.nullOr lib.types.port;
+                  default = null;
+                  description = "Optional port to expose the VNC interface (container port 5900). Set to null to disable.";
+                };
 
-            shmSize = lib.mkOption {
-              type = lib.types.str;
-              default = "2g";
-              description = "Shared memory size for the container. Recommended 2g to avoid Firefox crashes.";
-            };
+                shmSize = lib.mkOption {
+                  type = lib.types.str;
+                  default = "2g";
+                  description = "Shared memory size for the container. Recommended 2g to avoid Firefox crashes.";
+                };
 
-            tailscale = tailscale.options;
-          };
-        }
-      );
-      default = { };
-      description = "Browser instance configurations";
+                tailscale = tailscale.option;
+              };
+            }
+          );
+          default = { };
+          description = "Browser instance configurations";
+        };
+      };
     };
   };
 

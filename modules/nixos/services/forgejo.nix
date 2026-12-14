@@ -12,26 +12,32 @@ let
   sshPort = 2222;
 in
 {
-  options.services."${service}-service" = {
-    enable = lib.mkEnableOption "Forgejo";
+  options.services."${service}-service" = lib.mkOption {
+    description = "Forgejo git forge behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Forgejo";
 
-    dir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory for tailscale sidecar state";
+        dir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory for tailscale sidecar state";
+        };
+
+        port = lib.mkOption {
+          type = lib.types.int;
+          default = 3000;
+          description = "port for Forgejo webui";
+        };
+
+        secretFile = lib.mkOption {
+          type = lib.types.path;
+          description = "path to age-encrypted secrets";
+        };
+
+        tailscale = tailscale.option;
+      };
     };
-
-    port = lib.mkOption {
-      type = lib.types.int;
-      default = 3000;
-      description = "port for Forgejo webui";
-    };
-
-    secretFile = lib.mkOption {
-      type = lib.types.path;
-      description = "path to age-encrypted secrets";
-    };
-
-    tailscale = tailscale.options;
   };
 
   config = lib.mkIf cfg.enable {

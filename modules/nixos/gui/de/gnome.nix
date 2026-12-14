@@ -8,16 +8,22 @@ let
   cfg = config.gui.de.gnome;
 in
 {
-  options.gui.de.gnome = {
-    enable = lib.mkEnableOption "GNOME Desktop Environment";
+  options.gui.de.gnome = lib.mkOption {
+    description = "GNOME desktop with GDM, in client mode or autologin server mode.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "GNOME Desktop Environment";
 
-    mode = lib.mkOption {
-      type = lib.types.enum [
-        "client"
-        "server"
-      ];
-      default = "client";
-      description = "what mode to use, e.g.: client or server";
+        mode = lib.mkOption {
+          type = lib.types.enum [
+            "client"
+            "server"
+          ];
+          default = "client";
+          description = "what mode to use, e.g.: client or server";
+        };
+      };
     };
   };
 

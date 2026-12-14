@@ -8,8 +8,14 @@ let
   cfg = config.apps.pinta;
 in
 {
-  options.apps.pinta = {
-    enable = lib.mkEnableOption "Pinta";
+  options.apps.pinta = lib.mkOption {
+    description = "Pinta image editor (Flatpak).";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Pinta";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

@@ -9,8 +9,14 @@ let
   cfg = config.graphics.displaylink;
 in
 {
-  options.graphics.displaylink = {
-    enable = lib.mkEnableOption "enable DisplayLink drivers";
+  options.graphics.displaylink = lib.mkOption {
+    description = "DisplayLink drivers (evdi) for USB docks and displays.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "enable DisplayLink drivers";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {

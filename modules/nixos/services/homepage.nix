@@ -13,26 +13,32 @@ let
   hackernewsCfg = config.services.hackernews;
 in
 {
-  options.services."${service}" = {
-    enable = lib.mkEnableOption "Homepage";
+  options.services."${service}" = lib.mkOption {
+    description = "Homepage dashboard behind a Tailscale sidecar.";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "Homepage";
 
-    dir = lib.mkOption {
-      type = lib.types.str;
-      description = "directory for tailscale sidecar state";
+        dir = lib.mkOption {
+          type = lib.types.str;
+          description = "directory for tailscale sidecar state";
+        };
+
+        port = lib.mkOption {
+          type = lib.types.int;
+          default = 8100;
+          description = "port for Homepage";
+        };
+
+        secretFile = lib.mkOption {
+          type = lib.types.path;
+          description = "path to age-encrypted secrets";
+        };
+
+        tailscale = tailscale.option;
+      };
     };
-
-    port = lib.mkOption {
-      type = lib.types.int;
-      default = 8100;
-      description = "port for Homepage";
-    };
-
-    secretFile = lib.mkOption {
-      type = lib.types.path;
-      description = "path to age-encrypted secrets";
-    };
-
-    tailscale = tailscale.options;
   };
 
   config = lib.mkIf cfg.enable {

@@ -9,8 +9,14 @@ let
   cfg = config.services."${service}";
 in
 {
-  options.services."${service}" = {
-    enable = lib.mkEnableOption "pi-hole";
+  options.services."${service}" = lib.mkOption {
+    description = "Pi-hole DNS ad blocker (FTL and web UI).";
+    default = { };
+    type = lib.types.submodule {
+      options = {
+        enable = lib.mkEnableOption "pi-hole";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
