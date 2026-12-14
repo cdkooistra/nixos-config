@@ -11,7 +11,7 @@
     ./gui
     ./shell
     ./xdg.nix
-    ../../../config/ssh.nix
+    ../../../private/ssh.nix
   ];
 
   # default user settings

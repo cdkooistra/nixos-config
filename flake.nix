@@ -42,7 +42,7 @@
     }@inputs:
     let
       modules = import ./modules/nixos;
-      network = import ../config/network.nix;
+      network = import ../private/network.nix;
       secrets = ./../secrets;
 
       # each host tracks one channel, which decides the nixpkgs and home-manager it is built with.
