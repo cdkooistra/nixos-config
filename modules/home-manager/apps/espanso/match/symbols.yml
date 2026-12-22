@@ -109,3 +109,7 @@ matches:
     replace: "χ"
   - trigger: ":psi"
     replace: "ψ"
+  - trigger: ":arrowd"
+    replace: "⇓"
+  - trigger: ":arrowu"
+    replace: "⇑"
