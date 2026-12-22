@@ -26,6 +26,7 @@
       nixfmt
       nixd
       nil
+      marksman # md lsp
     ];
   };
 }
