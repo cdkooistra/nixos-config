@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 
@@ -17,6 +18,21 @@ let
       name: backup: map (repoName: { inherit name backup repoName; }) backup.repositories
     ) cfg.backups
   );
+
+  # helper function that takes in an id, hook ("onSuccess" or "onFailure"), and a command
+  # which is run when the backup unit hits `hook` ("onSuccess" or "onFailure")
+  mkHook =
+    id: hook: command:
+    lib.mkIf (command != null) {
+      "restic-backups-${id}".${hook} = [ "restic-${hook}-${id}.service" ];
+      "restic-${hook}-${id}" = {
+        serviceConfig.Type = "oneshot";
+        path = [ pkgs.curl ];
+        environment.JOB_ID = id; # e.g. "immich-s3"
+        script = command;
+      };
+    };
+
 in
 {
   options.software.restic = lib.mkOption {
@@ -138,20 +154,18 @@ in
                   };
                 };
 
-                # TODO: notifications
-                #
-                # notify = {
-                #   onSuccess = lib.mkOption {
-                #     type = lib.types.nullOr lib.types.lines;
-                #     default = null;
-                #     description = "shell command to run after a successful backup";
-                #   };
-                #   onFailure = lib.mkOption {
-                #     type = lib.types.nullOr lib.types.lines;
-                #     default = null;
-                #     description = "shell command to run when the backup fails";
-                #   };
-                # };
+                notify = {
+                  onSuccess = lib.mkOption {
+                    type = lib.types.nullOr lib.types.lines;
+                    default = null;
+                    description = "shell command to run after a successful backup";
+                  };
+                  onFailure = lib.mkOption {
+                    type = lib.types.nullOr lib.types.lines;
+                    default = null;
+                    description = "shell command to run when the backup fails";
+                  };
+                };
               };
             }
           );
@@ -216,14 +230,23 @@ in
               "--keep-daily ${toString job.backup.keep.daily}"
               "--keep-weekly ${toString job.backup.keep.weekly}"
             ];
-
-            # TODO: wire up job.backup.notify once the `notify` option above is uncommented
-            # backupCleanupCommand runs on success only, so onSuccess could piggyback there,
-            # but onFailure needs its own hook since restic's systemd unit doesn't expose one -
-            # options are an `OnFailure=` unit on the generated `restic-backups-${name}.service`,
-            # or wrapping the ExecStart in a script that traps non-zero exit.
           };
         }
+      ) jobs
+    );
+
+    # systemd services for notifying success or failures
+    systemd.services = lib.mkMerge (
+      lib.concatMap (
+        job:
+        let
+          id = "${job.name}-${job.repoName}";
+          notify = job.backup.notify;
+        in
+        [
+          (mkHook id "onSuccess" notify.onSuccess)
+          (mkHook id "onFailure" notify.onFailure)
+        ]
       ) jobs
     );
   };

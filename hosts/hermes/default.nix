@@ -111,6 +111,10 @@ mkHost {
               backupCleanupCommand = ''
                 rm -f /run/restic-dumps/solidtime.sql
               '';
+              notify = {
+                onSuccess = ''echo "$BACKUP_JOB succeeded"'';
+                onFailure = ''echo "$BACKUP_JOB failed"'';
+              };
             };
           };
         };

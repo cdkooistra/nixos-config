@@ -14,7 +14,7 @@ binds {
     Mod+Comma hotkey-overlay-title="Settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
     Mod+Ctrl+N hotkey-overlay-title="Notification Center" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     Mod+D hotkey-overlay-title="Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
-    Mod+Escape cooldown-ms=2000 hotkey-overlay-title="Lock Screen + Monitor(s) Off" repeat=false { spawn "sh" "-c" "dms ipc call lock lock && sleep 1 && niri msg action power-off-monitors"; }
+    Mod+Escape repeat=false cooldown-ms=2000 hotkey-overlay-title="Lock Screen + Monitor(s) Off" { spawn "sh" "-c" "dms ipc call lock lock && sleep 1 && niri msg action power-off-monitors"; }
     Mod+M hotkey-overlay-title="Media" { spawn "dms" "ipc" "call" "dash" "toggle" "media"; }
     Mod+N hotkey-overlay-title="Notepad" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
     Mod+P hotkey-overlay-title="Cycle Display Profile" { spawn "dms" "ipc" "outputs" "cycleProfile"; }
@@ -40,7 +40,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
     XF86TouchpadOff repeat=false allow-when-locked=true { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "false"; }
-    XF86TouchpadOn allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "true"; }
+    XF86TouchpadOn repeat=false allow-when-locked=true { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "true"; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -54,8 +54,6 @@ binds {
     Mod+Ctrl+U { move-column-to-workspace-down; }
     Mod+Down { focus-workspace-down; }
     Mod+I { focus-workspace-up; }
-    Mod+Page_Down { focus-workspace-down; }
-    Mod+Page_Up { focus-workspace-up; }
     Mod+Shift+1 { move-column-to-workspace 1; }
     Mod+Shift+2 { move-column-to-workspace 2; }
     Mod+Shift+3 { move-column-to-workspace 3; }
@@ -103,6 +101,8 @@ binds {
     Mod+L { focus-column-right; }
     Mod+Left { focus-column-left; }
     Mod+Minus { set-column-width "-10%"; }
+    Mod+Page_Down { set-column-width "-10%"; }
+    Mod+Page_Up { set-column-width "+10%"; }
     Mod+Period { expel-window-from-column; }
     Mod+Q repeat=false { close-window; }
     Mod+Right { focus-column-right; }
@@ -131,7 +131,7 @@ binds {
     Mod+W { toggle-column-tabbed-display; }
     Mod+WheelScrollLeft { focus-column-left; }
     Mod+WheelScrollRight { focus-column-right; }
-    Mod+B hotkey-overlay-title="Launch Zen Browser" repeat=false cooldown-ms=1000 { spawn "flatpak" "run" "app.zen_browser.zen"; }
+    Mod+B repeat=false cooldown-ms=1000 hotkey-overlay-title="Launch Zen Browser" { spawn "flatpak" "run" "app.zen_browser.zen"; }
     Mod+C repeat=false cooldown-ms=1000 hotkey-overlay-title="Launch Zed IDE" { spawn "zeditor"; }
     Mod+F repeat=false hotkey-overlay-title="Open File Explorer" { spawn "dfiles"; }
     Mod+Return hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }

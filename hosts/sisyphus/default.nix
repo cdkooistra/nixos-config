@@ -135,6 +135,7 @@ mkHost {
               sortKey = "z_windows";
             };
             consoleMode = "auto";
+            memtest86.enable = false;
           };
           efi.canTouchEfiVariables = true;
           timeout = 10;
