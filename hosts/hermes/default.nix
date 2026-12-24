@@ -218,6 +218,19 @@ mkHost {
           };
         };
 
+        # healthchecks
+        hc = {
+          enable = true;
+          dir = "/srv/hc";
+          secretFile = "${secrets}/hc.age";
+          tailscale = {
+            enable = true;
+            hostname = "hc";
+            tailnet = network.tailnet;
+            serve."/" = "http://172.17.0.1:8120";
+          };
+        };
+
         browsers = {
           enable = false;
 

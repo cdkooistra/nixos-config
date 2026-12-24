@@ -16,6 +16,7 @@
     ./hackernews.nix
     ./homepage.nix
     ./opengym.nix
+    ./healthchecks.nix
   ];
 
   # for containers with version "latest", pull on each (re)start
